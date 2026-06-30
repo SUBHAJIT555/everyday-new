@@ -1,0 +1,69 @@
+/* ── Everyday New scroll-to-top button ── */
+.scroll-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 998;
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(224, 122, 102, 0.55);
+  border-radius: 0.625rem;
+  background: radial-gradient(
+    95% 60% at 50% 75%,
+    #D4A82E 0%,
+    #d4624a 100%
+  );
+  color: #1B1B1B;
+  cursor: pointer;
+  box-shadow:
+    0 8px 24px -8px rgba(245, 197, 66, 0.45),
+    inset 0 1px 8px -4px rgba(255, 255, 255, 0.55);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .scroll-to-top {
+    right: 1.75rem;
+    bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    height: 3rem;
+    width: 3rem;
+    border-radius: 0.75rem;
+  }
+}
+
+.scroll-to-top::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 10%;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.scroll-to-top:hover {
+  background: radial-gradient(
+    95% 60% at 50% 75%,
+    #b8523f 0%,
+    #e07a66 100%
+  );
+  box-shadow:
+    0 10px 28px -8px rgba(245, 197, 66, 0.55),
+    inset 0 1px 8px -4px rgba(255, 255, 255, 0.6);
+}
+
+.scroll-to-top:active {
+  transform: translateY(0) scale(0.95);
+}

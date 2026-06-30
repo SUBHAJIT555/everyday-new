@@ -1,0 +1,400 @@
+/* ── Everyday New new arrivals ── */
+.minimal-new-arrivals {
+  --na-coral: #F5C542;
+  --na-sage: #FFD75A;
+  --na-cream: #0B0B0B;
+  --na-ink: #FFFFFF;
+  --na-muted: #B5B5B5;
+  --na-border: rgba(255, 255, 255, 0.08);
+  --na-white: #1B1B1B;
+
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 0 3.5rem;
+  background: var(--na-cream);
+}
+
+@media (min-width: 1024px) {
+  .minimal-new-arrivals {
+    padding: 4rem 0 4.5rem;
+  }
+}
+
+.minimal-new-arrivals::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--na-border) 20%,
+    var(--na-border) 80%,
+    transparent
+  );
+}
+
+.minimal-new-arrivals__inner {
+  max-width: 1170px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-new-arrivals__inner {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .minimal-new-arrivals__inner {
+    padding: 0;
+  }
+}
+
+.minimal-new-arrivals__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-new-arrivals__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+}
+
+.minimal-new-arrivals__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--na-coral);
+  background: rgba(245, 197, 66, 0.08);
+  border: 1px solid rgba(245, 197, 66, 0.16);
+  border-radius: 9999px;
+}
+
+.minimal-new-arrivals__title {
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--na-ink);
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-new-arrivals__title {
+    font-size: 1.75rem;
+  }
+}
+
+.minimal-new-arrivals__desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--na-muted);
+  max-width: 28rem;
+}
+
+.minimal-new-arrivals__cta {
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+@media (min-width: 640px) {
+  .minimal-new-arrivals__cta {
+    align-self: auto;
+  }
+}
+
+.minimal-new-arrivals__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-new-arrivals__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .minimal-new-arrivals__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .minimal-new-arrivals__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* Product card */
+.new-arrival-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px dashed var(--na-border);
+  border-radius: 0;
+  background: var(--na-white);
+  text-align: left;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.new-arrival-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--na-sage);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+
+.new-arrival-card__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      22.5deg,
+      transparent,
+      transparent 2px,
+      rgba(75, 85, 99, 0.06) 2px,
+      rgba(75, 85, 99, 0.06) 3px,
+      transparent 3px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      67.5deg,
+      transparent,
+      transparent 2px,
+      rgba(107, 114, 128, 0.05) 2px,
+      rgba(107, 114, 128, 0.05) 3px,
+      transparent 3px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      112.5deg,
+      transparent,
+      transparent 2px,
+      rgba(55, 65, 81, 0.04) 2px,
+      rgba(55, 65, 81, 0.04) 3px,
+      transparent 3px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      157.5deg,
+      transparent,
+      transparent 2px,
+      rgba(31, 41, 55, 0.03) 2px,
+      rgba(31, 41, 55, 0.03) 3px,
+      transparent 3px,
+      transparent 8px
+    );
+}
+
+.new-arrival-card__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .new-arrival-card__inner {
+    padding: 1rem;
+  }
+}
+
+.new-arrival-card__media {
+  position: relative;
+}
+
+.new-arrival-card__badge {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.625rem;
+  z-index: 2;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--na-white);
+  background: var(--na-coral);
+  border: 1px solid var(--na-coral);
+  box-shadow: 0 2px 8px rgba(245, 197, 66, 0.25);
+}
+
+.new-arrival-card__image-wrap {
+  display: flex;
+  min-height: 200px;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem 1.25rem;
+  border: 1px solid var(--na-border);
+  border-radius: 0.5rem;
+  background: var(--na-white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.new-arrival-card__image {
+  max-height: 180px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.new-arrival-card:hover .new-arrival-card__image {
+  transform: scale(1.05);
+}
+
+.new-arrival-card__content {
+  flex: 1;
+  padding: 0 0.125rem;
+}
+
+.new-arrival-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
+}
+
+.new-arrival-card__stars {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  color: #d4a017;
+}
+
+.new-arrival-card__reviews {
+  font-size: 0.75rem;
+  color: var(--na-muted);
+}
+
+.new-arrival-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--na-ink);
+}
+
+.new-arrival-card__pricing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+}
+
+.new-arrival-card__price {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--na-coral);
+}
+
+.new-arrival-card__price-old {
+  font-size: 0.8125rem;
+  color: var(--na-muted);
+  text-decoration: line-through;
+}
+
+.new-arrival-card__discount {
+  padding: 0.125rem 0.375rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--na-sage);
+  background: rgba(255, 215, 90, 0.1);
+  border: 1px solid rgba(255, 215, 90, 0.15);
+}
+
+.new-arrival-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.new-arrival-card__icon-btn {
+  display: inline-flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 1px solid var(--na-border);
+  background: var(--na-white);
+  color: var(--na-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.new-arrival-card__icon-btn:hover {
+  border-color: var(--na-sage);
+  color: var(--na-sage);
+  background: rgba(255, 215, 90, 0.06);
+}
+
+.new-arrival-card__icon-btn--active {
+  border-color: var(--na-coral);
+  color: var(--na-coral);
+  background: rgba(245, 197, 66, 0.08);
+}
+
+.new-arrival-card__candy-btn {
+  min-width: 0;
+  flex: 1;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+@media (hover: hover) {
+  .minimal-new-arrivals__grid:has(.new-arrival-card:hover)
+    .new-arrival-card:not(:hover) {
+    opacity: 0.82;
+  }
+
+  .minimal-new-arrivals__grid:has(.new-arrival-card:hover)
+    .new-arrival-card:hover {
+    opacity: 1;
+  }
+}

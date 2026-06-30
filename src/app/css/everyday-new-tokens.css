@@ -1,0 +1,75 @@
+/* Everyday New — Premium Dark Design System */
+:root {
+  /* Core palette */
+  --en-bg-primary: #0b0b0b;
+  --en-bg-secondary: #141414;
+  --en-bg-card: #1b1b1b;
+  --en-border: rgba(255, 255, 255, 0.08);
+  --en-text-primary: #ffffff;
+  --en-text-secondary: #b5b5b5;
+  --en-text-muted: #7a7a7a;
+  --en-accent: #f5c542;
+  --en-accent-hover: #ffd75a;
+  --en-accent-deep: #d4a82e;
+  --en-accent-soft: rgba(245, 197, 66, 0.12);
+  --en-success: #2ecc71;
+  --en-error: #e74c3c;
+
+  /* Semantic aliases (used across minimal-* modules) */
+  --en-coral: var(--en-accent);
+  --en-coral-deep: var(--en-accent-deep);
+  --en-coral-soft: var(--en-accent-soft);
+  --en-sage: var(--en-accent-hover);
+  --en-sage-deep: #c9a83a;
+  --en-cream: var(--en-bg-primary);
+  --en-cream-deep: var(--en-bg-secondary);
+  --en-ink: var(--en-text-primary);
+  --en-muted: var(--en-text-secondary);
+  --en-white: var(--en-bg-card);
+  --en-surface: var(--en-bg-secondary);
+
+  /* Typography */
+  --en-font-heading: var(--font-manrope), system-ui, sans-serif;
+  --en-font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Effects */
+  --en-radius: 0.75rem;
+  --en-radius-lg: 1rem;
+  --en-radius-xl: 1.25rem;
+  --en-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --en-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --en-shadow-glow: 0 0 24px rgba(245, 197, 66, 0.15);
+  --en-transition: 300ms ease;
+  --en-glass: rgba(11, 11, 11, 0.85);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--en-bg-primary);
+  color: var(--en-text-secondary);
+  font-family: var(--en-font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.brand-logo__text {
+  font-family: var(--en-font-heading);
+}
+
+/* Site shell offset for fixed header */
+.site-main {
+  padding-top: 68px;
+}
+
+@media (min-width: 1280px) {
+  .site-main {
+    padding-top: 76px;
+  }
+}

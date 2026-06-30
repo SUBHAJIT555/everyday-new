@@ -1,0 +1,309 @@
+/* ── Everyday New categories section ── */
+.minimal-categories {
+  --cat-coral: #F5C542;
+  --cat-sage: #FFD75A;
+  --cat-cream: #0B0B0B;
+  --cat-ink: #FFFFFF;
+  --cat-muted: #B5B5B5;
+  --cat-border: rgba(255, 255, 255, 0.08);
+  --cat-white: #1B1B1B;
+
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 0 3.5rem;
+  background: var(--cat-white);
+}
+
+@media (min-width: 1024px) {
+  .minimal-categories {
+    padding: 4rem 0 4.5rem;
+  }
+}
+
+.minimal-categories::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cat-border) 20%,
+    var(--cat-border) 80%,
+    transparent
+  );
+}
+
+.minimal-categories__inner {
+  max-width: 1170px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-categories__inner {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .minimal-categories__inner {
+    padding: 0;
+  }
+}
+
+/* Header */
+.minimal-categories__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-categories__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+}
+
+.minimal-categories__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cat-sage);
+  background: rgba(255, 215, 90, 0.08);
+  border: 1px solid rgba(255, 215, 90, 0.16);
+  border-radius: 9999px;
+}
+
+.minimal-categories__title {
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--cat-ink);
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-categories__title {
+    font-size: 1.75rem;
+  }
+}
+
+.minimal-categories__desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--cat-muted);
+  max-width: 28rem;
+}
+
+.minimal-categories__cta {
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+@media (min-width: 640px) {
+  .minimal-categories__cta {
+    align-self: auto;
+  }
+}
+
+/* Grid */
+.minimal-categories__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-categories__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .minimal-categories__grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.125rem;
+  }
+}
+
+/* Card */
+.minimal-categories__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 10.5rem;
+  padding: 1rem;
+  border: 1px dashed var(--cat-border);
+  border-radius: 0;
+  background-color: var(--cat-white);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .minimal-categories__card {
+    min-height: 11.5rem;
+    padding: 1.125rem;
+  }
+}
+
+.minimal-categories__card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cat-sage);
+  background-color: var(--cat-white);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.minimal-categories__card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      22.5deg,
+      transparent,
+      transparent 2px,
+      rgba(75, 85, 99, 0.06) 2px,
+      rgba(75, 85, 99, 0.06) 3px,
+      transparent 3px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      67.5deg,
+      transparent,
+      transparent 2px,
+      rgba(107, 114, 128, 0.05) 2px,
+      rgba(107, 114, 128, 0.05) 3px,
+      transparent 3px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      112.5deg,
+      transparent,
+      transparent 2px,
+      rgba(55, 65, 81, 0.04) 2px,
+      rgba(55, 65, 81, 0.04) 3px,
+      transparent 3px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      157.5deg,
+      transparent,
+      transparent 2px,
+      rgba(31, 41, 55, 0.03) 2px,
+      rgba(31, 41, 55, 0.03) 3px,
+      transparent 3px,
+      transparent 8px
+    );
+}
+
+.minimal-categories__card-media {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 5.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.minimal-categories__card-image {
+  width: auto;
+  height: 4.5rem;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .minimal-categories__card-image {
+    height: 5rem;
+  }
+}
+
+.minimal-categories__card:hover .minimal-categories__card-image {
+  transform: scale(1.06);
+}
+
+.minimal-categories__card-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.minimal-categories__card-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--cat-ink);
+  transition: color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .minimal-categories__card-title {
+    font-size: 0.875rem;
+  }
+}
+
+.minimal-categories__card:hover .minimal-categories__card-title {
+  color: var(--cat-coral);
+}
+
+.minimal-categories__card-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: #1c3a6e;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.minimal-categories__card-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.minimal-categories__card:hover .minimal-categories__card-icon {
+  color: #152a52;
+  transform: translate(2px, -1px);
+}
+
+/* Grid hover spotlight — dim siblings when one card is hovered */
+@media (hover: hover) {
+  .minimal-categories__grid:has(.minimal-categories__card:hover)
+    .minimal-categories__card:not(:hover) {
+    opacity: 0.72;
+    filter: saturate(0.85);
+  }
+
+  .minimal-categories__grid:has(.minimal-categories__card:hover)
+    .minimal-categories__card:hover {
+    opacity: 1;
+    filter: none;
+  }
+}

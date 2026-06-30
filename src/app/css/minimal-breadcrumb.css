@@ -1,0 +1,165 @@
+/* ── Everyday New breadcrumb / page header ── */
+.minimal-breadcrumb {
+  --bc-coral: #F5C542;
+  --bc-sage: #FFD75A;
+  --bc-cream: #0B0B0B;
+  --bc-ink: #FFFFFF;
+  --bc-muted: #B5B5B5;
+  --bc-border: rgba(255, 255, 255, 0.08);
+  --bc-white: #1B1B1B;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Mobile: stacked header (logo row + search) */
+  padding-top: 8.25rem;
+  border-bottom: 1px dashed var(--bc-border);
+  background: var(--bc-cream);
+}
+
+@media (min-width: 640px) {
+  .minimal-breadcrumb {
+    padding-top: 7.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .minimal-breadcrumb {
+    padding-top: 5.5rem;
+  }
+}
+
+.minimal-breadcrumb__pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    repeating-linear-gradient(
+      22.5deg,
+      transparent,
+      transparent 2px,
+      rgba(75, 85, 99, 0.05) 2px,
+      rgba(75, 85, 99, 0.05) 3px,
+      transparent 3px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      67.5deg,
+      transparent,
+      transparent 2px,
+      rgba(107, 114, 128, 0.04) 2px,
+      rgba(107, 114, 128, 0.04) 3px,
+      transparent 3px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      157.5deg,
+      transparent,
+      transparent 2px,
+      rgba(31, 41, 55, 0.03) 2px,
+      rgba(31, 41, 55, 0.03) 3px,
+      transparent 3px,
+      transparent 8px
+    );
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+}
+
+.minimal-breadcrumb__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--bc-coral) 0%,
+    var(--bc-sage) 50%,
+    var(--bc-coral) 100%
+  );
+}
+
+.minimal-breadcrumb__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1170px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .minimal-breadcrumb__inner {
+    padding: 1.25rem 1.5rem 1.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .minimal-breadcrumb__inner {
+    padding: 1.75rem 0 2.25rem;
+  }
+}
+
+.minimal-breadcrumb__trail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.625rem;
+  border: 1px dashed var(--bc-border);
+  border-radius: 9999px;
+  background: rgba(27, 27, 27, 0.82);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.minimal-breadcrumb__link {
+  color: var(--bc-muted);
+  transition: color 0.2s ease;
+}
+
+.minimal-breadcrumb__link:hover {
+  color: var(--bc-sage);
+}
+
+.minimal-breadcrumb__sep {
+  flex-shrink: 0;
+  color: rgba(245, 197, 66, 0.45);
+}
+
+.minimal-breadcrumb__segment {
+  color: var(--bc-muted);
+}
+
+.minimal-breadcrumb__current {
+  color: var(--bc-coral);
+  font-weight: 700;
+}
+
+.minimal-breadcrumb__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--bc-ink);
+}
+
+@media (min-width: 640px) {
+  .minimal-breadcrumb__title {
+    font-size: 1.75rem;
+  }
+}
+
+.minimal-breadcrumb__desc {
+  margin-top: 0.5rem;
+  max-width: 36rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--bc-muted);
+}
