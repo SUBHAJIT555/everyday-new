@@ -75,6 +75,7 @@ const Checkout = () => {
       formData.append("billing_address", data.address);
       formData.append("billing_town", data.town);
       formData.append("billing_state", data.state || "");
+      formData.append("postcode", data.postcode || "");
       formData.append("cart_items", JSON.stringify(orderItems));
       formData.append("cart_total", total.toString());
       formData.append("order_total", total.toString());

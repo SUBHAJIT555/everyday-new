@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { siteConfig } from "@/config/site";
 import {
   CandyButtonLink,
   candyIconVariantClassName,
@@ -10,28 +11,32 @@ import {
 import { cn } from "@/lib/utils";
 import HeroCategoryMarquee from "./HeroCategoryMarquee";
 
+const brandName = siteConfig.brand.name;
+
 const slides = [
   {
-    eyebrow: "New Collection",
-    stat: null,
-    statLabel: null,
-    title: "Elevate your everyday",
+    eyebrow: brandName,
+    stat: null as string | null,
+    statLabel: null as string | null,
+    title: "Electronics, stationery, books & garments",
     description:
-      "Discover premium lifestyle essentials — thoughtfully curated for modern living, crafted with care.",
+      "Premium everyday essentials for Indian shoppers — honest prices, fast delivery, and support you can trust.",
     cta: "Shop Now",
-    ctaVariant: "coral" as CandyButtonVariant,
     secondaryCta: "Explore Collection",
+    image: "/images/HomePageImages/1.webp",
+    imageAlt: "Everyday lifestyle products",
   },
   {
-    eyebrow: "Limited Edition",
-    stat: "25%",
-    statLabel: "off select items",
-    title: "Luxury meets daily life",
+    eyebrow: "Limited offer",
+    stat: "30%",
+    statLabel: "off electronics",
+    title: "Big savings on gadgets & daily essentials",
     description:
-      "Refined products for your home, wardrobe, and wellness — exclusive offers for a limited time.",
+      "Grab trending electronics, study supplies, and wardrobe picks before the offer ends. Delivered across India.",
     cta: "Shop Now",
-    ctaVariant: "coral" as CandyButtonVariant,
     secondaryCta: "Explore Collection",
+    image: "/images/HomePageImages/2.webp",
+    imageAlt: "Sale collection",
   },
 ];
 
@@ -56,7 +61,7 @@ const featureData = [
   },
   {
     img: "/images/icons/icon-04.svg",
-    title: "Premium Support",
+    title: "All-India Support",
     description: "We're here to help",
     variant: "sage" as CandyButtonVariant,
   },
@@ -76,42 +81,70 @@ const HeroCarousel = () => {
 
   return (
     <div className="minimal-hero__showcase">
-      <div className="minimal-hero__manifest">
-        <div className="minimal-hero__manifest-top">
-          <span className="minimal-hero__pill">{activeSlide.eyebrow}</span>
-          {activeSlide.stat && (
-            <span className="minimal-hero__deal-badge">
-              <strong>{activeSlide.stat}</strong> {activeSlide.statLabel}
-            </span>
-          )}
+      <div className="minimal-hero__stage">
+        <div className="minimal-hero__manifest">
+          <div className="minimal-hero__manifest-top">
+            <span className="minimal-hero__pill">{activeSlide.eyebrow}</span>
+            {activeSlide.stat && (
+              <span className="minimal-hero__deal-badge">
+                <strong>{activeSlide.stat}</strong> {activeSlide.statLabel}
+              </span>
+            )}
+          </div>
+
+          <p className="minimal-hero__brand" aria-label={brandName}>
+            <span className="minimal-hero__brand-lead">Everyday</span>
+            <span className="minimal-hero__brand-rest">New</span>
+          </p>
+
+          <h1 className="minimal-hero__headline">{activeSlide.title}</h1>
+          <p className="minimal-hero__lede">{activeSlide.description}</p>
+
+          <div className="minimal-hero__actions">
+            <CandyButtonLink
+              href="/shop"
+              variant="coral"
+              className="text-sm px-8 py-3"
+            >
+              {activeSlide.cta}
+            </CandyButtonLink>
+            <CandyButtonLink
+              href="/shop"
+              variant="sage"
+              className="text-sm px-8 py-3"
+            >
+              {activeSlide.secondaryCta}
+            </CandyButtonLink>
+          </div>
+
+          <div className="minimal-hero__trust-row">
+            <span>COD available</span>
+            <span aria-hidden>•</span>
+            <span>All-India delivery</span>
+            <span aria-hidden>•</span>
+            <span>Trusted by thousands</span>
+          </div>
         </div>
 
-        <h1 className="minimal-hero__headline">{activeSlide.title}</h1>
-        <p className="minimal-hero__lede">{activeSlide.description}</p>
-
-        <div className="minimal-hero__actions">
-          <CandyButtonLink
-            href="/shop"
-            variant={activeSlide.ctaVariant}
-            className="text-sm px-8 py-3"
-          >
-            {activeSlide.cta}
-          </CandyButtonLink>
-          <CandyButtonLink
-            href="/shop"
-            variant="sage"
-            className="text-sm px-8 py-3"
-          >
-            {activeSlide.secondaryCta}
-          </CandyButtonLink>
-        </div>
-
-        <div className="minimal-hero__trust-row">
-          <span>Premium quality</span>
-          <span aria-hidden>•</span>
-          <span>Worldwide delivery</span>
-          <span aria-hidden>•</span>
-          <span>Trusted by thousands</span>
+        <div className="minimal-hero__visual">
+          {slides.map((slide, index) => (
+            <div
+              key={slide.image}
+              className={cn(
+                "minimal-hero__visual-frame",
+                index === activeIndex && "is-active"
+              )}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.imageAlt}
+                fill
+                priority={index === 0}
+                sizes="(max-width: 1024px) 80vw, 420px"
+                className="minimal-hero__visual-image"
+              />
+            </div>
+          ))}
         </div>
       </div>
 
